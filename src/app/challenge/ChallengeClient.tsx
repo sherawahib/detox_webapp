@@ -104,21 +104,21 @@ export function ChallengeClient() {
     ? scores[currentCategory.id]?.[currentQuestion.id]
     : undefined;
 
-  const setAnswer = useCallback(
-    (value: SymptomFrequency) => {
-      if (!currentCategory || !currentQuestion) return;
-      setScores((prev) => ({
-        ...prev,
-        [currentCategory.id]: {
-          ...prev[currentCategory.id],
-          [currentQuestion.id]: value,
-        },
-      }));
-    },
-    [currentCategory, currentQuestion],
-  );
+  const questionSectionRef = useRef<HTMLDivElement>(null);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const goNext = () => {
+  const scrollToQuestion = useCallback(() => {
+    requestAnimationFrame(() => {
+      const el = questionSectionRef.current;
+      if (!el) return;
+      const headerOffset = 96;
+      const top =
+        el.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+  }, []);
+
+  const goNext = useCallback(() => {
     if (!currentCategory) return;
     if (questionIndex < currentCategory.questions.length - 1) {
       setQuestionIndex((i) => i + 1);
@@ -128,7 +128,44 @@ export function ChallengeClient() {
     } else {
       setStep("review");
     }
-  };
+  }, [currentCategory, questionIndex, categoryIndex, categories.length]);
+
+  const handleAnswerSelect = useCallback(
+    (value: SymptomFrequency) => {
+      if (!currentCategory || !currentQuestion || showingCategoryIntro) return;
+
+      setScores((prev) => ({
+        ...prev,
+        [currentCategory.id]: {
+          ...prev[currentCategory.id],
+          [currentQuestion.id]: value,
+        },
+      }));
+
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = setTimeout(() => {
+        goNext();
+      }, 200);
+    },
+    [currentCategory, currentQuestion, showingCategoryIntro, goNext],
+  );
+
+  useEffect(() => {
+    if (step !== "questionnaire" || showingCategoryIntro) return;
+    scrollToQuestion();
+  }, [
+    step,
+    categoryIndex,
+    questionIndex,
+    showingCategoryIntro,
+    scrollToQuestion,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    };
+  }, []);
 
   const goPrev = () => {
     if (step === "review") {
@@ -296,16 +333,16 @@ export function ChallengeClient() {
                 />
               </div>
 
-              <QuestionCard
-                key={currentQuestion.id}
-                questionNumber={questionIndex + 1}
-                totalInCategory={currentCategory.questions.length}
-                text={currentQuestion.text}
-                value={currentValue}
-                onChange={(v) => {
-                  setAnswer(v);
-                }}
-              />
+              <div ref={questionSectionRef} className="scroll-mt-24">
+                <QuestionCard
+                  key={currentQuestion.id}
+                  questionNumber={questionIndex + 1}
+                  totalInCategory={currentCategory.questions.length}
+                  text={currentQuestion.text}
+                  value={currentValue}
+                  onChange={handleAnswerSelect}
+                />
+              </div>
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:gap-5">
                 <Button variant="secondary" onClick={goPrev} className="sm:min-w-[140px]">
