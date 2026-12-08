@@ -6,7 +6,7 @@ export const ht: Messages = {
   nav: { home: "Akèy", assessment: "Evalyasyon" },
   footer: {
     rights: "Tout dwa rezève pou",
-    tagline: "Detoks Medikal AcuActiv · Miami, FL ·",
+    tagline: "Detoks Medikal Health Challenge Test · Miami, FL ·",
   },
   home: {
     badge: "Pwogram Detoks Medikal",
@@ -46,7 +46,7 @@ export const ht: Messages = {
     badge: "Idratasyon ak netwayaj",
     title: "Ale avèk detoks natirèl kò ou",
     description:
-      "Tankou dlo ki netwaye chak selil, pwogram AcuActiv ede elimine toksin, retabli balans, epi gide ou ak swivi emoji, grafik an dirèk, ak yon dyèt baze sou rezilta ou.",
+      "Tankou dlo ki netwaye chak selil, pwogram Health Challenge Test ede elimine toksin, retabli balans, epi gide ou ak swivi emoji, grafik an dirèk, ak yon dyèt baze sou rezilta ou.",
     cta: "Kòmanse defi a",
   },
   challenge: {

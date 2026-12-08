@@ -59,7 +59,17 @@ export default async function InvoicePrintPage({ params }: PageProps) {
                 Due: {formatDate(invoice.dueAt)}
               </p>
             )}
-            <p className="mt-2 text-sm capitalize text-teal-700">{invoice.status}</p>
+            {invoice.paidAt && (
+              <p className="text-sm text-sky-700">
+                Paid: {formatDate(invoice.paidAt)}
+              </p>
+            )}
+            {invoice.patientPaidAt && invoice.status !== "paid" && (
+              <p className="text-sm text-amber-700">
+                Patient reported payment: {formatDate(invoice.patientPaidAt)}
+              </p>
+            )}
+            <p className="mt-2 text-sm capitalize text-teal-700">{invoice.status.replace(/_/g, " ")}</p>
           </div>
         </header>
 

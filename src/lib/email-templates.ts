@@ -78,15 +78,15 @@ export function buildChallengeThankYouEmail(results: ChallengeResults) {
     packageNumber: pkg.package,
     packageSessions: pkg.sessions,
     completedAt,
-    clinicName: envOr("CLINIC_NAME", "AcuActiv"),
+    clinicName: envOr("CLINIC_NAME", "Health Challenge Test"),
   });
 
   const subject = envOr(
     "CHALLENGE_THANK_YOU_SUBJECT",
-    "Thank you for completing the AcuActiv Detox Challenge",
+    "Thank you for completing the Health Challenge Test Detox Challenge",
   );
 
-  const text = `Dear ${patientName}, thank you for completing the AcuActiv Detox Challenge. Score: ${results.grandTotal}/${results.maxTotal} (${results.toxicLevelPercent.toFixed(1)}%). Recommended Package ${pkg.package}.`;
+  const text = `Dear ${patientName}, thank you for completing the Health Challenge Test Detox Challenge. Score: ${results.grandTotal}/${results.maxTotal} (${results.toxicLevelPercent.toFixed(1)}%). Recommended Package ${pkg.package}.`;
 
   return { subject, html, text };
 }
@@ -136,7 +136,7 @@ export function buildSessionInvoiceEmail(
   const when = formatSessionWhenEastern(sessionDate);
   const sessionLabel = options?.sessionLabel ?? "Detox session";
   const description =
-    options?.description ?? `AcuActiv ${sessionLabel} — ${when}`;
+    options?.description ?? `Health Challenge Test ${sessionLabel} — ${when}`;
 
   const html = renderTemplate(loadTemplate(INVOICE_FILE), {
     patientName,

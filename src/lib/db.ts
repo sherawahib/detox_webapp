@@ -31,8 +31,25 @@ function createPrismaClient() {
   return new PrismaClient({ adapter });
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+function isPrismaClientReady(client: PrismaClient) {
+  return (
+    typeof client.patientDietPlan?.findFirst === "function" &&
+    typeof client.productOrder?.findMany === "function" &&
+    typeof client.product?.findMany === "function"
+  );
 }
+
+function getPrismaClient() {
+  const cached = globalForPrisma.prisma;
+  if (cached && isPrismaClientReady(cached)) {
+    return cached;
+  }
+
+  const client = createPrismaClient();
+  if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.prisma = client;
+  }
+  return client;
+}
+
+export const prisma = getPrismaClient();

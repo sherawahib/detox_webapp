@@ -1,0 +1,6 @@
+mobile/dist
+mobile/android
+mobile/ios
+mobile/eas-archive-inspect
+mobile/node_modules
+**/*.apk

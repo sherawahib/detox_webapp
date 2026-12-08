@@ -50,3 +50,9 @@ vercel-env.production
 next-env.d.ts
 
 .vercel
+
+.vercel
+.env*
+
+.vercel-mobile/
+

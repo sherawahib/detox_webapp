@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { formatCurrency, formatDate, formatDateTime, patientName } from "@/lib/portal-format";
+import {
+  InvoiceStatusBadge,
+  MarkInvoicePaidButton,
+} from "@/components/portal/MarkInvoicePaidButton";
 
 export default async function InvoicesPage() {
   const invoices = await prisma.invoice.findMany({
@@ -62,7 +66,14 @@ export default async function InvoicesPage() {
                     <td className="px-4 py-4 font-semibold text-teal-700">
                       {formatCurrency(inv.amount)}
                     </td>
-                    <td className="px-4 py-4 capitalize">{inv.status}</td>
+                    <td className="px-4 py-4">
+                      <InvoiceStatusBadge status={inv.status} />
+                      {inv.patientPaidAt && inv.status !== "paid" && (
+                        <p className="mt-1 text-xs text-amber-700">
+                          Patient reported {formatDateTime(inv.patientPaidAt)}
+                        </p>
+                      )}
+                    </td>
                     <td className="px-4 py-4 text-sky-700">
                       {formatDateTime(inv.issuedAt)}
                     </td>
@@ -70,13 +81,20 @@ export default async function InvoicesPage() {
                       {inv.dueAt ? formatDate(inv.dueAt) : "—"}
                     </td>
                     <td className="px-4 py-4">
-                      <Link
-                        href={`/portal/invoices/${inv.id}/print`}
-                        target="_blank"
-                        className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700"
-                      >
-                        Print
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/portal/invoices/${inv.id}/print`}
+                          target="_blank"
+                          className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700"
+                        >
+                          Print
+                        </Link>
+                        <MarkInvoicePaidButton
+                          invoiceId={inv.id}
+                          status={inv.status}
+                          compact
+                        />
+                      </div>
                     </td>
                   </tr>
                 ))}

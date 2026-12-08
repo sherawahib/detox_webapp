@@ -3,15 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { PatientReminderButton } from "@/components/portal/PatientReminderButton";
-import { BookSessionForm } from "@/components/portal/BookSessionForm";
 import { CreateInvoiceForm } from "@/components/portal/CreateInvoiceForm";
-import { GeneratePackageSessionsButton } from "@/components/portal/GeneratePackageSessionsButton";
 import {
-  EditSessionDate,
-  SessionAutomationStatus,
-} from "@/components/portal/EditSessionDate";
+  InvoiceStatusBadge,
+  MarkInvoicePaidButton,
+} from "@/components/portal/MarkInvoicePaidButton";
+import { GeneratePackageSessionsButton } from "@/components/portal/GeneratePackageSessionsButton";
 import { formatCurrency, formatDateTime } from "@/lib/portal-format";
+import { PatientDietPlanPanel } from "@/components/portal/PatientDietPlanPanel";
+import { PatientMessagesPanel } from "@/components/portal/PatientMessagesPanel";
+import { CustomerProductsPanel } from "@/components/portal/CustomerProductsPanel";
 import { cn } from "@/lib/utils";
+import type { OrderItemPayload, RankedRecommendation } from "@/lib/wellness-products";
 
 type Assessment = {
   id: string;
@@ -47,9 +50,30 @@ type Invoice = {
   status: string;
   issuedAt: string | Date;
   dueAt: string | Date | null;
+  patientPaidAt?: string | Date | null;
+  paidAt?: string | Date | null;
 };
 
-const TABS = ["Assessments", "Sessions", "Invoices"] as const;
+type ProductAssessmentView = {
+  id: string;
+  toxicLevelPercent: number;
+  toxicLevelLabel: string;
+  packageNumber: number;
+  completedAt: string | Date;
+  categories: Array<{ categoryId: string; name: string; percent: number }>;
+  recommendations: RankedRecommendation[];
+};
+
+type ProductOrderView = {
+  id: string;
+  orderNumber: string;
+  totalAmount: number;
+  status: string;
+  createdAt: string | Date;
+  items: OrderItemPayload[];
+};
+
+const TABS = ["Assessments", "Products", "Diet Plan", "Messages", "Invoices"] as const;
 
 interface PatientDetailTabsProps {
   patientId: string;
@@ -57,17 +81,22 @@ interface PatientDetailTabsProps {
   assessments: Assessment[];
   sessions: Session[];
   invoices: Invoice[];
+  productAssessments?: ProductAssessmentView[];
+  productOrders?: ProductOrderView[];
+  initialTab?: (typeof TABS)[number];
 }
 
 export function PatientDetailTabs({
   patientId,
   patientName,
   assessments,
-  sessions,
+  sessions: _sessions,
   invoices,
+  productAssessments = [],
+  productOrders = [],
+  initialTab = "Assessments",
 }: PatientDetailTabsProps) {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Assessments");
-  const [sessionList, setSessionList] = useState(sessions);
+  const [tab, setTab] = useState<(typeof TABS)[number]>(initialTab);
   const [invoiceList, setInvoiceList] = useState(invoices);
 
   return (
@@ -86,7 +115,8 @@ export function PatientDetailTabs({
             )}
           >
             {t}
-            {t === "Sessions" && ` (${sessionList.length})`}
+            {t === "Products" &&
+              ` (${productAssessments.reduce((n, a) => n + a.recommendations.length, 0)})`}
             {t === "Invoices" && ` (${invoiceList.length})`}
           </button>
         ))}
@@ -128,9 +158,8 @@ export function PatientDetailTabs({
                     )}
                     {a.scheduledSessionCount > 0 ? (
                       <p className="mt-2 text-xs text-teal-700">
-                        {a.scheduledSessionCount} weekly appointment
-                        {a.scheduledSessionCount === 1 ? "" : "s"} scheduled
-                        — edit date/time & duration in Sessions tab
+                        {a.scheduledSessionCount} package appointment
+                        {a.scheduledSessionCount === 1 ? "" : "s"} on file
                       </p>
                     ) : (
                       <div className="mt-3">
@@ -155,61 +184,32 @@ export function PatientDetailTabs({
         </div>
       )}
 
-      {tab === "Sessions" && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div>
-            <h2 className="mb-4 text-lg font-semibold text-[#1e3a5f]">
-              Book appointment
-            </h2>
-            <BookSessionForm
-              patientId={patientId}
-              onBooked={(session) =>
-                setSessionList((prev) =>
-                  [
-                    ...prev,
-                    {
-                      ...session,
-                      sessionIndex: session.sessionIndex ?? null,
-                      assessmentId: session.assessmentId ?? null,
-                      patientReminderSentAt: session.patientReminderSentAt ?? null,
-                      doctorReminderSentAt: session.doctorReminderSentAt ?? null,
-                    },
-                  ].sort(
-                    (a, b) =>
-                      new Date(a.scheduledAt).getTime() -
-                      new Date(b.scheduledAt).getTime(),
-                  ),
-                )
-              }
-            />
-          </div>
-          <div>
-            <h2 className="mb-4 text-lg font-semibold text-[#1e3a5f]">
-              Scheduled sessions
-            </h2>
-            <p className="mb-4 text-xs text-sky-600">
-              Click any date to edit. Reminders and invoices reset when you
-              reschedule.
-            </p>
-            {sessionList.length === 0 ? (
-              <p className="text-sm text-sky-700">No sessions booked yet.</p>
-            ) : (
-              <ul className="space-y-3">
-                {sessionList.map((s) => (
-                  <SessionRow
-                    key={s.id}
-                    session={s}
-                    onUpdate={(updated) =>
-                      setSessionList((prev) =>
-                        prev.map((x) => (x.id === updated.id ? updated : x)),
-                      )
-                    }
-                  />
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
+      {tab === "Products" && (
+        <CustomerProductsPanel
+          patientId={patientId}
+          assessments={productAssessments}
+          orders={productOrders}
+        />
+      )}
+
+      {tab === "Diet Plan" && (
+        <PatientDietPlanPanel
+          patientId={patientId}
+          assessments={assessments.map((a) => ({
+            id: a.id,
+            toxicLevelPercent: a.toxicLevelPercent,
+            toxicLevelLabel: a.toxicLevelLabel,
+            completedAt:
+              typeof a.completedAt === "string"
+                ? a.completedAt
+                : a.completedAt.toISOString(),
+            packageNumber: a.packageNumber,
+          }))}
+        />
+      )}
+
+      {tab === "Messages" && (
+        <PatientMessagesPanel patientId={patientId} patientName={patientName} />
       )}
 
       {tab === "Invoices" && (
@@ -220,7 +220,7 @@ export function PatientDetailTabs({
             </h2>
             <CreateInvoiceForm
               patientId={patientId}
-              defaultDescription={`AcuActiv detox treatment — ${patientName}`}
+              defaultDescription={`Health Challenge Test detox treatment — ${patientName}`}
               onCreated={(invoice) => setInvoiceList((prev) => [invoice, ...prev])}
             />
           </div>
@@ -243,15 +243,34 @@ export function PatientDetailTabs({
                       <p className="text-sm font-semibold text-teal-700">
                         {formatCurrency(inv.amount)}
                       </p>
-                      <p className="text-xs capitalize text-sky-500">{inv.status}</p>
+                      <div className="mt-2">
+                        <InvoiceStatusBadge status={inv.status} />
+                      </div>
+                      {inv.patientPaidAt && (
+                        <p className="mt-1 text-xs text-amber-700">
+                          Patient reported {formatDateTime(inv.patientPaidAt)}
+                        </p>
+                      )}
+                      {inv.paidAt && (
+                        <p className="mt-1 text-xs text-emerald-700">
+                          Confirmed paid {formatDateTime(inv.paidAt)}
+                        </p>
+                      )}
                     </div>
-                    <Link
-                      href={`/portal/invoices/${inv.id}/print`}
-                      target="_blank"
-                      className="rounded-lg bg-teal-600 px-3 py-2 text-sm font-medium text-white hover:bg-teal-700"
-                    >
-                      Print
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link
+                        href={`/portal/invoices/${inv.id}/print`}
+                        target="_blank"
+                        className="rounded-lg bg-teal-600 px-3 py-2 text-sm font-medium text-white hover:bg-teal-700"
+                      >
+                        Print
+                      </Link>
+                      <MarkInvoicePaidButton
+                        invoiceId={inv.id}
+                        status={inv.status}
+                        compact
+                      />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -260,68 +279,5 @@ export function PatientDetailTabs({
         </div>
       )}
     </div>
-  );
-}
-
-function SessionRow({
-  session,
-  onUpdate,
-}: {
-  session: Session;
-  onUpdate: (s: Session) => void;
-}) {
-  const [loading, setLoading] = useState(false);
-
-  async function cancelSession() {
-    if (!confirm("Cancel this session?")) return;
-    setLoading(true);
-    const res = await fetch(`/api/portal/sessions/${session.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: "cancelled" }),
-    });
-    setLoading(false);
-    if (res.ok) {
-      const data = (await res.json()) as { session: Session };
-      onUpdate(data.session);
-    }
-  }
-
-  const isCancelled = session.status === "cancelled";
-
-  return (
-    <li
-      className={cn(
-        "rounded-xl border p-4",
-        isCancelled
-          ? "border-sky-100 bg-sky-50/50 opacity-60"
-          : "border-sky-200/60 bg-white",
-      )}
-    >
-      {session.sessionIndex && (
-        <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
-          Session {session.sessionIndex}
-        </p>
-      )}
-      <EditSessionDate
-        session={session}
-        onUpdate={(updated) => onUpdate({ ...session, ...updated })}
-      />
-      {session.notes && (
-        <p className="mt-1 text-sm text-sky-600">{session.notes}</p>
-      )}
-      <p className="mt-1 text-xs capitalize text-sky-500">{session.status}</p>
-      <SessionAutomationStatus session={session} />
-      {!isCancelled && (
-        <button
-          type="button"
-          onClick={cancelSession}
-          disabled={loading}
-          className="mt-2 text-xs font-medium text-red-600 hover:text-red-800"
-        >
-          Cancel session
-        </button>
-      )}
-    </li>
   );
 }

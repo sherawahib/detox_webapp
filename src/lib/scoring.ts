@@ -1,11 +1,31 @@
-import { CATEGORIES, MAX_TOTAL_SCORE } from "./questionnaire";
+import { CATEGORIES, FREQUENCY_OPTIONS, MAX_TOTAL_SCORE } from "./questionnaire";
 import type {
+  CategoryAnswerDetail,
   CategoryResult,
   ChallengeAnswers,
   ChallengeResults,
   SymptomFrequency,
 } from "./types";
 import { nowIsoUtc } from "./timezone";
+
+export function buildAnswerDetails(
+  scores: Record<string, Record<string, SymptomFrequency>>,
+): CategoryAnswerDetail[] {
+  return CATEGORIES.map((cat) => ({
+    categoryId: cat.id,
+    name: cat.name,
+    questions: cat.questions.map((q) => {
+      const score = scores[cat.id]?.[q.id] ?? 0;
+      const opt = FREQUENCY_OPTIONS.find((o) => o.value === score);
+      return {
+        questionId: q.id,
+        text: q.text,
+        score,
+        scoreLabel: opt?.shortLabel ?? "—",
+      };
+    }),
+  }));
+}
 
 export function getCategoryScore(
   answers: Record<string, SymptomFrequency> | undefined,
@@ -41,6 +61,8 @@ export function computeResults(data: ChallengeAnswers): ChallengeResults {
     toxicLevelPercent,
     toxicLevelLabel: getToxicLevelLabel(toxicLevelPercent),
     completedAt: nowIsoUtc(),
+    scores: data.scores,
+    answerDetails: buildAnswerDetails(data.scores),
   };
 }
 

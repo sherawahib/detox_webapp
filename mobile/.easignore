@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+eas-archive-inspect/
+*.log
+.env
+.env.local

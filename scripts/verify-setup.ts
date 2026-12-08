@@ -18,7 +18,7 @@ async function main() {
 
   await sendEmail({
     to,
-    subject: "[AcuActiv] Setup verification — DB + SMTP OK",
+    subject: "[Health Challenge Test] Setup verification — DB + SMTP OK",
     html: "<p>Your Neon database and Gmail SMTP are working correctly.</p>",
     text: "Your Neon database and Gmail SMTP are working correctly.",
   });

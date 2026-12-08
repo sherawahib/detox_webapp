@@ -17,7 +17,7 @@ import { ht } from "./messages/ht";
 import type { Locale, Messages } from "./types";
 import { LOCALES } from "./types";
 
-const STORAGE_KEY = "acuactiv-locale";
+const STORAGE_KEY = "Health Challenge Test-locale";
 
 const allMessages: Record<Locale, Messages> = { en, es, ht };
 

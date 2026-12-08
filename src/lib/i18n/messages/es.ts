@@ -6,7 +6,7 @@ export const es: Messages = {
   nav: { home: "Inicio", assessment: "Evaluación" },
   footer: {
     rights: "Todos los derechos reservados para",
-    tagline: "Desintoxicación Médica AcuActiv · Miami, FL ·",
+    tagline: "Desintoxicación Médica Health Challenge Test · Miami, FL ·",
   },
   home: {
     badge: "Programa de Desintoxicación Médica",
@@ -46,7 +46,7 @@ export const es: Messages = {
     badge: "Hidratación y limpieza",
     title: "Fluya con el detox natural de su cuerpo",
     description:
-      "Como agua purificadora en cada célula, el programa AcuActiv ayuda a eliminar toxinas, restaurar el equilibrio y guiarle con seguimiento por emojis, gráficos en vivo y una dieta basada en sus resultados.",
+      "Como agua purificadora en cada célula, el programa Health Challenge Test ayuda a eliminar toxinas, restaurar el equilibrio y guiarle con seguimiento por emojis, gráficos en vivo y una dieta basada en sus resultados.",
     cta: "Comenzar el desafío",
   },
   challenge: {

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { PortalLoginForm } from "@/components/portal/PortalLoginForm";
 
 export const metadata = {
-  title: "Doctor Portal Login | AcuActiv",
+  title: "Doctor Portal Login | Health Challenge Test",
 };
 
 export default function PortalLoginPage() {

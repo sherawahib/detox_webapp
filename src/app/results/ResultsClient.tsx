@@ -21,7 +21,7 @@ import { getToxicLevelColor } from "@/lib/scoring";
 import { formatDate } from "@/lib/portal-format";
 import { usePrintMode } from "@/hooks/usePrintMode";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import headerLogo from "@/assets/acuactiv-logo.png";
+import headerLogo from "@/assets/health-challenge-logo.png";
 
 export function ResultsClient() {
   const { t, getCategoryName, getToxicLabel } = useLanguage();
@@ -73,7 +73,7 @@ export function ResultsClient() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={headerLogo.src}
-            alt="AcuActiv"
+            alt="Health Challenge Test"
             className="h-10 w-auto"
           />
           <p className="text-sm font-medium text-sky-700">

@@ -7,7 +7,7 @@ import {
 import { buildSessionInvoiceEmail } from "../src/lib/email-templates";
 
 const TEST_TO = process.env.TEST_EMAIL_TO ?? "henryjames3534@gmail.com";
-const clinicName = process.env.CLINIC_NAME ?? "AcuActiv";
+const clinicName = process.env.CLINIC_NAME ?? "Health Challenge Test";
 
 const sampleSessionDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
 const patientName = "Test Patient";

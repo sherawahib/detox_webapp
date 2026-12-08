@@ -1,6 +1,6 @@
-# AcuActiv Detox Challenge (Enhanced)
+# Health Challenge Test Detox Challenge (Enhanced)
 
-Professional rebuild of the [AcuActiv Detox Challenge](https://detox.acuactiv.com/) — a multi-step symptom assessment that calculates toxic burden across 8 body systems.
+Professional rebuild of the [Health Challenge Test Detox Challenge](https://detox.acuactiv.com/) — a multi-step symptom assessment that calculates toxic burden across 8 body systems.
 
 ## Features
 
@@ -89,8 +89,8 @@ Set these in **Vercel → Project → Settings → Environment Variables**:
 | `SMTP_PORT` | `587` |
 | `SMTP_USER` | Gmail address |
 | `SMTP_PASS` | Gmail app password |
-| `SMTP_FROM` | `AcuActiv <your@gmail.com>` |
-| `CLINIC_NAME` | `AcuActiv` |
+| `SMTP_FROM` | `Health Challenge Test <your@gmail.com>` |
+| `CLINIC_NAME` | `Health Challenge Test` |
 | `NEXT_PUBLIC_APP_URL` | `https://your-app.vercel.app` |
 | `CRON_SECRET` | Long random string (for hourly session reminders) |
 
@@ -124,4 +124,4 @@ Set `DETOX_EMAIL_WEBHOOK` in production to forward submissions to your backend.
 
 ## Credit
 
-All rights reserved to **Dr. Shlomi Gavish DOM, AP** — AcuActiv Medical Detoxification Program.
+All rights reserved to **Dr. Shlomi Gavish DOM, AP** — Health Challenge Test Medical Detoxification Program.

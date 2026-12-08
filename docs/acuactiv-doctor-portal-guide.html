@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Health Challenge Test Doctor Portal — Client Guide</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.65in 0.75in;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background: #fff;
+    }
+
+    .cover {
+      page-break-after: always;
+      min-height: 9.5in;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5in 0;
+      background: linear-gradient(160deg, #e0f2fe 0%, #f0fdfa 45%, #ffffff 100%);
+      border-bottom: 4px solid #0d9488;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #0d9488;
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 32pt;
+      font-weight: 800;
+      color: #1e3a5f;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      color: #0369a1;
+      font-weight: 600;
+      margin-bottom: 36px;
+    }
+
+    .cover-meta {
+      margin-top: auto;
+      padding-top: 48px;
+      border-top: 1px solid #bae6fd;
+      font-size: 10pt;
+      color: #475569;
+    }
+
+    .cover-meta p { margin-bottom: 6px; }
+
+    h2 {
+      font-size: 16pt;
+      color: #1e3a5f;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #99f6e4;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 12pt;
+      color: #0f766e;
+      margin: 18px 0 8px;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10.5pt;
+      color: #1e3a5f;
+      margin: 14px 0 6px;
+      page-break-after: avoid;
+    }
+
+    p { margin-bottom: 10px; }
+
+    ul, ol { margin: 0 0 12px 20px; }
+    li { margin-bottom: 5px; }
+
+    .section { page-break-inside: avoid; }
+
+    .toc {
+      page-break-after: always;
+      padding-top: 0.25in;
+    }
+
+    .toc h2 { border: none; margin-top: 0; }
+
+    .toc ol {
+      list-style: none;
+      margin-left: 0;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      padding: 8px 0;
+      border-bottom: 1px dotted #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11pt;
+    }
+
+    .toc li::before {
+      content: counter(toc) ". ";
+      font-weight: 700;
+      color: #0d9488;
+      margin-right: 8px;
+    }
+
+    .highlight-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0d9488;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .highlight-box.warning {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      border-left-color: #d97706;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #e0f2fe;
+      color: #1e3a5f;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+    }
+
+    td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .benefit-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      page-break-inside: avoid;
+    }
+
+    .benefit-card strong {
+      display: block;
+      color: #0d9488;
+      margin-bottom: 4px;
+      font-size: 10pt;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .flow-step {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 9pt;
+      font-weight: 600;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .flow-arrow {
+      color: #0d9488;
+      font-weight: 700;
+      font-size: 14pt;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.5pt;
+      color: #64748b;
+      text-align: center;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 9pt;
+      color: #0f766e;
+    }
+
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-badge">Confidential Client Document</div>
+    <h1>Health Challenge Test Detox Challenge<br />Doctor Portal Guide</h1>
+    <p class="subtitle">Complete features, scheduling, invoicing &amp; business benefits</p>
+    <p style="max-width: 520px; color: #475569; font-size: 11pt;">
+      A professional overview of the Health Challenge Test digital detox platform — including the
+      public patient assessment, secure doctor portal, automated appointment scheduling,
+      and intelligent invoicing system built for Dr. Shlomi Gavish and the Health Challenge Test clinic.
+    </p>
+    <div class="cover-meta">
+      <p><strong>Live platform:</strong> https://detoxchallange.vercel.app</p>
+      <p><strong>Doctor portal:</strong> https://detoxchallange.vercel.app/portal/login</p>
+      <p><strong>Prepared for:</strong> Health Challenge Test / Dr. Shlomi Gavish</p>
+      <p><strong>Document version:</strong> June 2026</p>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><span>Executive Summary</span></li>
+      <li><span>Platform Overview</span></li>
+      <li><span>Patient Journey (End-to-End)</span></li>
+      <li><span>Doctor Portal — Complete Features</span></li>
+      <li><span>Scheduling System — How It Works</span></li>
+      <li><span>Invoicing System — How It Works</span></li>
+      <li><span>Email Automation</span></li>
+      <li><span>Benefits for the Doctor &amp; Clinic</span></li>
+      <li><span>Benefits for Patients</span></li>
+      <li><span>Access, Security &amp; Support</span></li>
+    </ol>
+  </div>
+
+  <!-- 1. EXECUTIVE SUMMARY -->
+  <h2>1. Executive Summary</h2>
+  <p>
+    The Health Challenge Test Detox Challenge is a complete digital health platform that guides patients
+    through a comprehensive toxicity assessment and connects them directly to your clinic's
+    treatment packages. When a patient completes the online challenge, the system automatically
+    creates their record, recommends a detox package, schedules weekly treatment sessions,
+    sends branded emails, and gives you full control through a secure Doctor Portal.
+  </p>
+  <div class="highlight-box">
+    <strong>What this means for your practice:</strong>
+    Less manual admin, faster patient onboarding, consistent follow-up, and a professional
+    digital experience from first contact through invoicing — all managed from one dashboard.
+  </div>
+
+  <!-- 2. PLATFORM OVERVIEW -->
+  <h2>2. Platform Overview</h2>
+  <p>The platform consists of two integrated parts:</p>
+
+  <h3>2.1 Public Detox Challenge (Patient-Facing)</h3>
+  <ul>
+    <li>Interactive questionnaire covering emotions, skin, ENT, brain, digestive, kidney, and more</li>
+    <li>Personal information capture (name, email, phone, date of birth)</li>
+    <li>Instant scoring with toxic load percentage and category breakdown</li>
+    <li>Personalized diet recommendations based on results</li>
+    <li>Package recommendation table (Packages 1–5 based on score)</li>
+    <li>Branded results page with charts and next-step guidance</li>
+    <li>Multi-language support: <strong>English</strong>, <strong>Spanish</strong>, and <strong>Haitian Creole</strong></li>
+  </ul>
+
+  <h3>2.2 Doctor Portal (Clinic-Facing)</h3>
+  <p>
+    A password-protected admin area where Dr. Gavish and authorized staff manage every patient
+    who completes the challenge. The portal is organized into four main sections:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Section</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Patients</strong></td><td>View all patient records, search by name, review assessments, send reminders</td></tr>
+      <tr><td><strong>Sessions</strong></td><td>Calendar of appointments, date filters, quick booking, edit times &amp; duration</td></tr>
+      <tr><td><strong>Invoices</strong></td><td>View all invoices, print professional documents, track payment status</td></tr>
+      <tr><td><strong>Settings</strong></td><td>Account details, change password, portal access information</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 3. PATIENT JOURNEY -->
+  <h2 class="page-break">3. Patient Journey (End-to-End)</h2>
+  <div class="flow">
+    <div class="flow-step">Patient visits website</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Completes 63-question assessment</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Views personalized results</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Receives thank-you email</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Sessions auto-scheduled</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Doctor notified instantly</div>
+  </div>
+
+  <h3>What happens automatically when a patient submits:</h3>
+  <ol>
+    <li>Patient record is created or updated in the secure database</li>
+    <li>Full assessment results are saved with toxic score and package recommendation</li>
+    <li>Weekly treatment sessions are scheduled based on the recommended package</li>
+    <li>Patient receives a branded thank-you email with their results summary</li>
+    <li>Doctor receives a detailed notification email at <strong>acuactiv@gmail.com</strong> with patient contact info, scores, and package recommendation</li>
+    <li>Patient appears immediately in the Doctor Portal under <strong>Patients</strong></li>
+  </ol>
+
+  <h3>Package &amp; Session Mapping</h3>
+  <p>Based on the patient's toxicity score, the system recommends one of five detox packages:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Package</th>
+        <th>Toxic Level</th>
+        <th>Score Range</th>
+        <th>Sessions Scheduled</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Package 1</td><td>1–20%</td><td>0–50 points</td><td>5 weekly sessions</td></tr>
+      <tr><td>Package 2</td><td>21–40%</td><td>51–100 points</td><td>7 weekly sessions</td></tr>
+      <tr><td>Package 3</td><td>41–60%</td><td>101–150 points</td><td>10 weekly sessions</td></tr>
+      <tr><td>Package 4</td><td>61–80%</td><td>151–200 points</td><td>15 weekly sessions</td></tr>
+      <tr><td>Package 5</td><td>81–100%</td><td>201+ points</td><td>20 weekly sessions</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4. DOCTOR PORTAL FEATURES -->
+  <h2 class="page-break">4. Doctor Portal — Complete Features</h2>
+
+  <h3>4.1 Patients Tab</h3>
+  <ul>
+    <li><strong>Search bar</strong> — Find patients instantly by name, email, or phone number</li>
+    <li><strong>Patient table</strong> — Sortable list showing contact info, latest toxic score, package recommendation, session count, and last activity date</li>
+    <li><strong>Patient detail view</strong> — Full profile with tabs for Assessments, Sessions, and Invoices</li>
+    <li><strong>Assessment results</strong> — View complete challenge results with charts, category scores, and diet recommendations (same data the patient saw)</li>
+    <li><strong>One-click reminder</strong> — Send a follow-up email to any patient directly from the list</li>
+    <li><strong>Multiple assessments</strong> — If a patient retakes the challenge, all assessments are stored with history</li>
+  </ul>
+
+  <h3>4.2 Sessions Tab</h3>
+  <ul>
+    <li><strong>Filter panel</strong> — Search by patient name or email; filter by date range (From / To dates)</li>
+    <li><strong>Quick filters</strong> — Today, This week, All dates</li>
+    <li><strong>Upcoming sessions</strong> — All future appointments in chronological order</li>
+    <li><strong>Past &amp; cancelled</strong> — Historical session archive</li>
+    <li><strong>Quick book</strong> — Manually book a new session for any patient</li>
+    <li><strong>Edit session</strong> — Change date, time, and duration (15–480 minutes) inline</li>
+    <li><strong>Cancel session</strong> — Cancel appointments with one click</li>
+    <li><strong>Automation status</strong> — See whether reminders and invoices have been sent for each session</li>
+    <li><strong>Run automation</strong> — Manual trigger to process reminders and invoices on demand</li>
+  </ul>
+
+  <h3>4.3 Invoices Tab</h3>
+  <ul>
+    <li>Central list of all invoices with invoice number, patient, amount, status, issue date, and due date</li>
+    <li><strong>Print view</strong> — Professional printable invoice page for office records or patient handoff</li>
+    <li>Create manual invoices from any patient profile (custom amount and description)</li>
+    <li>Auto-generated invoices linked to scheduled sessions</li>
+  </ul>
+
+  <h3>4.4 Settings Tab</h3>
+  <ul>
+    <li>View account name, username, email, and clinic name</li>
+    <li>Change portal password securely</li>
+    <li>Portal login URL reference</li>
+  </ul>
+
+  <!-- 5. SCHEDULING -->
+  <h2 class="page-break">5. Scheduling System — How It Works</h2>
+
+  <h3>5.1 Automatic Scheduling</h3>
+  <p>When a patient completes the detox challenge, the system automatically creates their full course of weekly appointments:</p>
+  <ul>
+    <li><strong>Frequency:</strong> One session per week</li>
+    <li><strong>First session:</strong> At least 7 days after the assessment completion date</li>
+    <li><strong>Default time slot:</strong> Tuesday at 10:00 AM US Eastern (Miami clinic timezone)</li>
+    <li><strong>Default duration:</strong> 60 minutes (configurable per session: 15–480 minutes)</li>
+    <li><strong>Session count:</strong> Determined by the recommended detox package (5 to 20 sessions)</li>
+  </ul>
+
+  <div class="highlight-box">
+    <strong>Example:</strong> A patient scores in Package 3 (41–60% toxic load). The system
+    automatically schedules 10 weekly sessions starting one week after their assessment,
+    each labeled "Package 3 — Session X of 10."
+  </div>
+
+  <h3>5.2 Manual Scheduling &amp; Adjustments</h3>
+  <p>The doctor retains full control at all times:</p>
+  <ul>
+    <li><strong>Quick book</strong> — Add individual sessions from the Sessions page</li>
+    <li><strong>Auto-schedule button</strong> — Regenerate package sessions from a patient's assessment if needed</li>
+    <li><strong>Edit date &amp; time</strong> — Click any session to change the appointment (US Eastern timezone)</li>
+    <li><strong>Edit duration</strong> — Adjust session length from 15 minutes to 8 hours</li>
+    <li><strong>Cancel</strong> — Cancel sessions that are no longer needed</li>
+  </ul>
+
+  <h3>5.3 Smart Reschedule Handling</h3>
+  <p>When you change a session's date or time, the system intelligently:</p>
+  <ul>
+    <li>Resets reminder flags so new reminders are sent at the correct time</li>
+    <li>Removes pending auto-generated invoices so a fresh invoice is created for the new date</li>
+    <li>Keeps the session linked to the original assessment and package</li>
+  </ul>
+
+  <!-- 6. INVOICING -->
+  <h2>6. Invoicing System — How It Works</h2>
+
+  <h3>6.1 Automatic Invoicing</h3>
+  <p>
+    The system creates and emails invoices automatically — no manual work required for
+    standard package sessions:
+  </p>
+  <ul>
+    <li><strong>Timing:</strong> Invoice is created and emailed approximately <strong>12 hours before</strong> each scheduled session</li>
+    <li><strong>Amount:</strong> Configurable session price (default: $150 per session)</li>
+    <li><strong>Invoice number:</strong> Auto-generated (format: INV-YYYYMMDD-001)</li>
+    <li><strong>Email:</strong> Branded HTML invoice sent to the patient's email address</li>
+    <li><strong>Description:</strong> Includes session number, date, and time in US Eastern</li>
+  </ul>
+
+  <h3>6.2 Manual Invoicing</h3>
+  <p>From any patient profile, the doctor can also:</p>
+  <ul>
+    <li>Create custom invoices with any amount and description</li>
+    <li>Link invoices to specific sessions or create standalone invoices</li>
+    <li>Print professional invoice documents for in-office use</li>
+  </ul>
+
+  <h3>6.3 Invoice Management</h3>
+  <ul>
+    <li>All invoices visible in the central Invoices tab</li>
+    <li>Status tracking: pending, paid, cancelled</li>
+    <li>One-click print opens a clean, branded printable page</li>
+    <li>Auto-generated invoices are clearly marked and linked to their session</li>
+  </ul>
+
+  <!-- 7. EMAIL AUTOMATION -->
+  <h2 class="page-break">7. Email Automation</h2>
+  <p>All emails are sent through secure Gmail SMTP with professional Health Challenge Test-branded HTML templates.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Email Type</th>
+        <th>Recipient</th>
+        <th>When Sent</th>
+        <th>Content</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Thank-you email</strong></td>
+        <td>Patient</td>
+        <td>Immediately after challenge completion</td>
+        <td>Branded thank-you with results summary and next steps</td>
+      </tr>
+      <tr>
+        <td><strong>New assessment alert</strong></td>
+        <td>Doctor (acuactiv@gmail.com)</td>
+        <td>Immediately after challenge completion</td>
+        <td>Patient name, contact, toxic score, package recommendation, category breakdown</td>
+      </tr>
+      <tr>
+        <td><strong>Session reminder</strong></td>
+        <td>Patient</td>
+        <td>~24 hours before session</td>
+        <td>Appointment date, time, and clinic name</td>
+      </tr>
+      <tr>
+        <td><strong>Doctor session reminder</strong></td>
+        <td>Doctor</td>
+        <td>~24 hours before session</td>
+        <td>Patient name, session number, date and time</td>
+      </tr>
+      <tr>
+        <td><strong>Session invoice</strong></td>
+        <td>Patient</td>
+        <td>~12 hours before session</td>
+        <td>Branded invoice with amount, session details, and due date</td>
+      </tr>
+      <tr>
+        <td><strong>Follow-up reminder</strong></td>
+        <td>Patient</td>
+        <td>Manual (doctor clicks "Remind" in portal)</td>
+        <td>Encouragement to book or continue treatment</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box">
+    <strong>Daily automation:</strong> A scheduled job runs every day at 9:00 AM UTC to
+    process session reminders and invoices. The doctor can also trigger this manually
+    from the Sessions page using the "Run automation" button.
+  </div>
+
+  <!-- 8. BENEFITS FOR DOCTOR -->
+  <h2>8. Benefits for the Doctor &amp; Clinic</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <strong>Zero manual data entry</strong>
+      Patient records, scores, and contact details flow automatically from the online challenge into your portal.
+    </div>
+    <div class="benefit-card">
+      <strong>Instant patient alerts</strong>
+      Receive an email the moment a new patient completes the assessment — with full details to act on immediately.
+    </div>
+    <div class="benefit-card">
+      <strong>Automated scheduling</strong>
+      Full course of weekly sessions booked automatically based on package — no calendar juggling.
+    </div>
+    <div class="benefit-card">
+      <strong>Automated invoicing</strong>
+      Invoices created and emailed 12 hours before each session — consistent billing without admin overhead.
+    </div>
+    <div class="benefit-card">
+      <strong>Automated reminders</strong>
+      Both you and your patients receive session reminders 24 hours in advance — fewer no-shows.
+    </div>
+    <div class="benefit-card">
+      <strong>Search &amp; filter tools</strong>
+      Find any patient by name in seconds; filter sessions by date to see today's or this week's schedule.
+    </div>
+    <div class="benefit-card">
+      <strong>Full flexibility</strong>
+      Edit, reschedule, or cancel any session; create manual invoices; send follow-up reminders anytime.
+    </div>
+    <div class="benefit-card">
+      <strong>Professional branding</strong>
+      Every patient email uses Health Challenge Test-branded templates — reinforcing your clinic's identity.
+    </div>
+    <div class="benefit-card">
+      <strong>Complete patient history</strong>
+      All assessments, sessions, and invoices in one place — ideal for continuity of care.
+    </div>
+    <div class="benefit-card">
+      <strong>Multi-language reach</strong>
+      The public challenge supports English, Spanish, and Haitian Creole — expanding your patient base in Miami.
+    </div>
+    <div class="benefit-card">
+      <strong>Secure &amp; private</strong>
+      Password-protected portal with encrypted sessions; patient data stored in a secure cloud database.
+    </div>
+    <div class="benefit-card">
+      <strong>Scalable</strong>
+      Handles unlimited patients without additional setup — the system grows with your practice.
+    </div>
+  </div>
+
+  <!-- 9. BENEFITS FOR PATIENTS -->
+  <h2>9. Benefits for Patients</h2>
+  <ul>
+    <li>Free, convenient online toxicity assessment from any device</li>
+    <li>Immediate personalized results with diet recommendations</li>
+    <li>Clear package recommendation based on their unique score</li>
+    <li>Professional thank-you email confirming their submission</li>
+    <li>Automatic appointment scheduling — no phone tag to book sessions</li>
+    <li>Timely email reminders before each session</li>
+    <li>Advance invoice delivery so they know the cost before arriving</li>
+    <li>Available in English, Spanish, and Haitian Creole</li>
+  </ul>
+
+  <!-- 10. ACCESS & SUPPORT -->
+  <h2 class="page-break">10. Access, Security &amp; Support</h2>
+
+  <h3>10.1 Portal Access</h3>
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Portal URL</td><td>https://detoxchallange.vercel.app/portal/login</td></tr>
+      <tr><td>Public website</td><td>https://detoxchallange.vercel.app</td></tr>
+      <tr><td>Default username</td><td>doctor</td></tr>
+      <tr><td>Password</td><td>Set during initial setup (changeable in Settings)</td></tr>
+      <tr><td>Doctor notification email</td><td>acuactiv@gmail.com</td></tr>
+      <tr><td>Timezone</td><td>US Eastern (America/New_York) — Miami clinic time</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 Security</h3>
+  <ul>
+    <li>Portal protected by username/password authentication with secure session tokens</li>
+    <li>All API routes require doctor authentication</li>
+    <li>Patient data stored in encrypted PostgreSQL cloud database (Neon)</li>
+    <li>Hosted on Vercel with HTTPS encryption on all pages</li>
+    <li>Password change available anytime in Settings</li>
+  </ul>
+
+  <h3>10.3 Technical Infrastructure</h3>
+  <ul>
+    <li><strong>Frontend:</strong> Next.js — fast, modern, mobile-responsive web application</li>
+    <li><strong>Database:</strong> PostgreSQL (Neon) — reliable, scalable cloud storage</li>
+    <li><strong>Email:</strong> Gmail SMTP — professional delivery with branded HTML templates</li>
+    <li><strong>Hosting:</strong> Vercel — global CDN with automatic deployments</li>
+    <li><strong>Automation:</strong> Daily cron job for reminders and invoicing</li>
+  </ul>
+
+  <div class="highlight-box warning">
+    <strong>Recommendation:</strong> Change the default portal password after first login via
+    Settings → Change Password. Keep your login credentials confidential.
+  </div>
+
+  <div class="footer-note">
+    Health Challenge Test Detox Challenge Platform · Doctor Portal Client Guide · June 2026<br />
+    Prepared for Dr. Shlomi Gavish · Health Challenge Test Clinic · Miami, FL<br />
+    For technical support, contact your development team.
+  </div>
+
+</body>
+</html>

@@ -11,7 +11,7 @@ import { getToxicLevelColor } from "@/lib/scoring";
 import { usePrintMode } from "@/hooks/usePrintMode";
 import type { ChallengeResults } from "@/lib/types";
 import { formatDateTime } from "@/lib/portal-format";
-import headerLogo from "@/assets/acuactiv-logo.png";
+import headerLogo from "@/assets/health-challenge-logo.png";
 
 interface AssessmentResultsViewProps {
   results: ChallengeResults;
@@ -49,7 +49,7 @@ export function AssessmentResultsView({
 
       <div className="hidden print:mb-4 print:flex print:items-center print:justify-between print:border-b print:border-sky-200 print:pb-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={headerLogo.src} alt="AcuActiv" className="h-10 w-auto" />
+        <img src={headerLogo.src} alt="Health Challenge Test" className="h-10 w-auto" />
         <p className="text-sm font-medium text-sky-700">Detox Assessment Report</p>
       </div>
 

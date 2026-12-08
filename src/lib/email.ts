@@ -51,8 +51,8 @@ function getFromAddress() {
   const from = env("SMTP_FROM");
   if (from) return from;
   const user = env("SMTP_USER");
-  if (user) return `AcuActiv <${user}>`;
-  return "AcuActiv Detox <noreply@acuactiv.com>";
+  if (user) return `Health Challenge Test <${user}>`;
+  return "Health Challenge Test Detox <noreply@acuactiv.com>";
 }
 
 export async function verifySmtpConnection() {
@@ -111,12 +111,12 @@ export async function sendEmail({ to, subject, html, text }: SendEmailOptions) {
 }
 
 export function buildAssessmentReminderEmail(patientName: string) {
-  const subject = "Your AcuActiv Detox Assessment — Follow Up";
+  const subject = "Your Health Challenge Test Detox Assessment — Follow Up";
   const html = `
     <p>Dear ${patientName},</p>
-    <p>Thank you for completing the AcuActiv Detox Challenge assessment.</p>
+    <p>Thank you for completing the Health Challenge Test Detox Challenge assessment.</p>
     <p>Dr. Shlomi Gavish will review your results. If you have questions or wish to schedule a consultation, reply to this email or call (888) 770-6887.</p>
-    <p>Warm regards,<br/>AcuActiv</p>
+    <p>Warm regards,<br/>Health Challenge Test</p>
   `;
   return { subject, html, text: subject };
 }
@@ -150,7 +150,7 @@ export function buildDoctorSessionReminderEmail(
     <p>Doctor portal reminder</p>
     <p><strong>${patientName}</strong> has a scheduled detox ${label.toLowerCase()}:</p>
     <p><strong>${when}</strong></p>
-    <p>Review or reschedule in the AcuActiv doctor portal.</p>
+    <p>Review or reschedule in the Health Challenge Test doctor portal.</p>
   `;
   return { subject, html, text: `${subject} — ${when}` };
 }

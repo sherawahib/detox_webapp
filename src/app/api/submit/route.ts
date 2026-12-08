@@ -10,6 +10,8 @@ import {
 } from "@/lib/email-templates";
 import { getDoctorNotificationEmail, sendEmail } from "@/lib/email";
 import { env } from "@/lib/env";
+import { requirePatient } from "@/lib/patient-auth";
+import { prisma } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -27,18 +29,27 @@ export async function POST(request: Request) {
     }
 
     const assessment = saved.assessment;
-    const alreadyEmailed =
-      saved.isDuplicate ||
-      (assessment.thankYouEmailSentAt != null &&
-        assessment.doctorEmailSentAt != null);
+    const needsPatientEmail = assessment.thankYouEmailSentAt == null;
+    const needsDoctorEmail = assessment.doctorEmailSentAt == null;
 
     const emailStatus = {
-      skipped: alreadyEmailed,
-      patient: { sent: false, error: null as string | null },
-      doctor: { sent: false, error: null as string | null },
+      duplicate: saved.isDuplicate,
+      patient: {
+        sent: false,
+        skipped: !needsPatientEmail,
+        error: null as string | null,
+      },
+      doctor: {
+        sent: false,
+        skipped: !needsDoctorEmail,
+        error: null as string | null,
+      },
     };
 
-    if (!alreadyEmailed) {
+    let patientOk = !needsPatientEmail;
+    let doctorOk = !needsDoctorEmail;
+
+    if (needsPatientEmail) {
       try {
         const thankYou = buildChallengeThankYouEmail(results);
         const patientResult = await sendEmail({
@@ -47,11 +58,25 @@ export async function POST(request: Request) {
           html: thankYou.html,
           text: thankYou.text,
         });
-        emailStatus.patient.sent = true;
         if (patientResult.dev) {
           emailStatus.patient.error = "SMTP not configured (dev mode)";
+        } else {
+          emailStatus.patient.sent = true;
+          patientOk = true;
+          await prisma.assessment.update({
+            where: { id: assessment.id },
+            data: { thankYouEmailSentAt: new Date() },
+          });
         }
+      } catch (error) {
+        emailStatus.patient.error =
+          error instanceof Error ? error.message : String(error);
+        console.error("Patient thank-you email error:", error);
+      }
+    }
 
+    if (needsDoctorEmail) {
+      try {
         const doctorEmail = getDoctorNotificationEmail();
         const doctorNotice = buildDoctorNewAssessmentEmail(results);
         const doctorResult = await sendEmail({
@@ -60,32 +85,30 @@ export async function POST(request: Request) {
           html: doctorNotice.html,
           text: doctorNotice.text,
         });
-        emailStatus.doctor.sent = true;
         if (doctorResult.dev) {
           emailStatus.doctor.error = "SMTP not configured (dev mode)";
+        } else {
+          emailStatus.doctor.sent = true;
+          doctorOk = true;
+          await prisma.assessment.update({
+            where: { id: assessment.id },
+            data: { doctorEmailSentAt: new Date() },
+          });
         }
-
-        if (!patientResult.dev && !doctorResult.dev) {
-          await markChallengeEmailsSent(assessment.id);
-        }
-      } catch (emailError) {
-        const message =
-          emailError instanceof Error ? emailError.message : String(emailError);
-        console.error("Challenge email error:", emailError);
-        if (!emailStatus.patient.sent) emailStatus.patient.error = message;
-        if (!emailStatus.doctor.sent) emailStatus.doctor.error = message;
-
-        return NextResponse.json(
-          {
-            success: true,
-            duplicate: saved.isDuplicate,
-            emails: emailStatus,
-            warning: "Assessment saved but one or more emails failed to send",
-          },
-          { status: 207 },
-        );
+      } catch (error) {
+        emailStatus.doctor.error =
+          error instanceof Error ? error.message : String(error);
+        console.error("Doctor notification email error:", error);
       }
     }
+
+    if (patientOk && doctorOk) {
+      await markChallengeEmailsSent(assessment.id);
+    }
+
+    const hasFailure =
+      (needsPatientEmail && !emailStatus.patient.sent && emailStatus.patient.error) ||
+      (needsDoctorEmail && !emailStatus.doctor.sent && emailStatus.doctor.error);
 
     const webhookUrl = env("DETOX_EMAIL_WEBHOOK");
     if (webhookUrl && !saved.isDuplicate) {
@@ -103,11 +126,17 @@ export async function POST(request: Request) {
       });
     }
 
-    return NextResponse.json({
-      success: true,
-      duplicate: saved.isDuplicate || alreadyEmailed,
-      emails: emailStatus,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        duplicate: saved.isDuplicate,
+        emails: emailStatus,
+        ...(hasFailure
+          ? { warning: "Assessment saved but one or more emails failed to send" }
+          : {}),
+      },
+      { status: hasFailure ? 207 : 200 },
+    );
   } catch (error) {
     console.error("Submit error:", error);
     return NextResponse.json(

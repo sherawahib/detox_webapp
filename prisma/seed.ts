@@ -33,7 +33,7 @@ async function main() {
       passwordHash,
       name,
       email,
-      clinicName: "AcuActiv",
+      clinicName: "Health Challenge Test",
     },
     update: {
       passwordHash,
@@ -43,6 +43,29 @@ async function main() {
   });
 
   console.log(`Doctor portal user ready: ${username}`);
+
+  // Seed default wellness products (category → product referral map) if empty.
+  const { WELLNESS_PRODUCTS } = await import("../src/lib/wellness-products");
+  const productCount = await prisma.product.count();
+  if (productCount === 0) {
+    await prisma.product.createMany({
+      data: WELLNESS_PRODUCTS.map((p, index) => ({
+        slug: p.id,
+        name: p.name,
+        description: p.description,
+        benefit: p.benefit,
+        price: p.price,
+        imageUrl: p.imageUrl,
+        categoryId: p.categoryId,
+        categoryName: p.categoryName,
+        active: true,
+        sortOrder: index,
+      })),
+    });
+    console.log(`Seeded ${WELLNESS_PRODUCTS.length} default products`);
+  } else {
+    console.log(`Products already present: ${productCount}`);
+  }
 }
 
 main()

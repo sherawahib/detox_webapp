@@ -56,7 +56,7 @@ export function PatientsListClient({ patients }: PatientsListClientProps) {
   if (patients.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-sky-200 bg-white p-12 text-center">
-        <p className="text-sky-700">No patients yet.</p>
+        <p className="text-sky-700">No customers yet.</p>
         <p className="mt-2 text-sm text-sky-600">
           Records appear here when someone completes the detox challenge.
         </p>
@@ -73,9 +73,9 @@ export function PatientsListClient({ patients }: PatientsListClientProps) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by patient name, email, or phone…"
+            placeholder="Search by customer name, email, or phone…"
             className="w-full rounded-xl border border-sky-200 bg-white py-2.5 pl-10 pr-10 text-sm text-[#1e3a5f] outline-none placeholder:text-sky-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
-            aria-label="Search patients"
+            aria-label="Search customers"
           />
           {search && (
             <button
@@ -89,14 +89,14 @@ export function PatientsListClient({ patients }: PatientsListClientProps) {
           )}
         </div>
         <p className="text-sm text-sky-600">
-          {filtered.length} of {patients.length} patient
+          {filtered.length} of {patients.length} customer
           {patients.length === 1 ? "" : "s"}
         </p>
       </div>
 
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-sky-200 bg-white p-10 text-center">
-          <p className="text-sky-700">No patients match &ldquo;{search}&rdquo;</p>
+          <p className="text-sky-700">No customers match &ldquo;{search}&rdquo;</p>
           <button
             type="button"
             onClick={() => setSearch("")}
@@ -111,11 +111,11 @@ export function PatientsListClient({ patients }: PatientsListClientProps) {
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b border-sky-100 bg-sky-50/80 text-xs uppercase tracking-wide text-sky-700">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Patient</th>
+                  <th className="px-4 py-3 font-semibold">Customer</th>
                   <th className="px-4 py-3 font-semibold">Contact</th>
                   <th className="px-4 py-3 font-semibold">Latest result</th>
                   <th className="px-4 py-3 font-semibold">Last updated</th>
-                  <th className="px-4 py-3 font-semibold">Sessions</th>
+                  <th className="px-4 py-3 font-semibold">Tests</th>
                   <th className="px-4 py-3 font-semibold">Actions</th>
                 </tr>
               </thead>
@@ -165,7 +165,7 @@ export function PatientsListClient({ patients }: PatientsListClientProps) {
                     <td className="px-4 py-4 text-sky-700">
                       {formatDateTime(p.updatedAt)}
                     </td>
-                    <td className="px-4 py-4 text-sky-700">{p.sessionCount}</td>
+                    <td className="px-4 py-4 text-sky-700">{p.assessmentCount}</td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2">
                         <PatientReminderButton patientId={p.id} />

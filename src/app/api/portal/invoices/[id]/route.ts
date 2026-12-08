@@ -39,9 +39,21 @@ export async function PATCH(request: Request, context: RouteContext) {
   const { id } = await context.params;
   const body = (await request.json()) as { status?: string };
 
+  const existing = await prisma.invoice.findUnique({ where: { id } });
+  if (!existing) {
+    return NextResponse.json({ error: "Invoice not found" }, { status: 404 });
+  }
+
+  const nextStatus = body.status ?? "pending";
   const invoice = await prisma.invoice.update({
     where: { id },
-    data: { status: body.status ?? "pending" },
+    data: {
+      ...(nextStatus === "paid"
+        ? { paidAt: new Date(), status: "paid" }
+        : nextStatus === "pending"
+          ? { status: "pending", patientPaidAt: null, paidAt: null }
+          : { status: nextStatus }),
+    },
   });
 
   return NextResponse.json({ invoice });

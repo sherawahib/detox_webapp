@@ -1,4 +1,9 @@
 import { prisma } from "@/lib/db";
+import type { Prisma } from "@/generated/prisma/client";
+import {
+  MAX_SESSION_MINS,
+  sessionsOverlap,
+} from "@/lib/session-conflicts";
 import {
   addEasternDays,
   easternToUtc,
@@ -89,9 +94,46 @@ export async function createPackageSessionsForAssessment(
   const config = getSessionScheduleConfig();
   const sessionDuration = durationMins ?? config.durationMins;
   let slot = getFirstWeeklySlot(completedAt, config);
-  const sessions = [];
+
+  const windowStart = new Date(slot.getTime() - MAX_SESSION_MINS * 60 * 1000);
+  const windowEnd = addWeeks(slot, sessionCount + 52);
+  const existingSessions = await prisma.session.findMany({
+    where: {
+      status: { not: "cancelled" },
+      scheduledAt: { gte: windowStart, lt: windowEnd },
+    },
+    select: {
+      scheduledAt: true,
+      durationMins: true,
+    },
+  });
+
+  const sessions: Prisma.SessionCreateManyInput[] = [];
 
   for (let i = 1; i <= sessionCount; i++) {
+    let attempts = 0;
+    while (attempts < 52) {
+      const dbConflict = existingSessions.some((existing) =>
+        sessionsOverlap(
+          slot,
+          sessionDuration,
+          existing.scheduledAt,
+          existing.durationMins,
+        ),
+      );
+      const batchConflict = sessions.some((existing) =>
+        sessionsOverlap(
+          slot,
+          sessionDuration,
+          new Date(existing.scheduledAt as Date | string),
+          existing.durationMins ?? sessionDuration,
+        ),
+      );
+      if (!dbConflict && !batchConflict) break;
+      slot = addWeeks(slot, 1);
+      attempts++;
+    }
+
     sessions.push({
       patientId,
       assessmentId,

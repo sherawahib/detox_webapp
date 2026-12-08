@@ -41,6 +41,19 @@ export interface CategoryResult {
   percent: number;
 }
 
+export interface QuestionAnswer {
+  questionId: string;
+  text: string;
+  score: SymptomFrequency;
+  scoreLabel: string;
+}
+
+export interface CategoryAnswerDetail {
+  categoryId: string;
+  name: string;
+  questions: QuestionAnswer[];
+}
+
 export interface ChallengeResults {
   personal: PersonalInfo;
   categories: CategoryResult[];
@@ -51,4 +64,8 @@ export interface ChallengeResults {
   completedAt: string;
   /** Client-generated idempotency key — one submission, one email */
   submissionId?: string;
+  /** Raw scores: categoryId -> questionId -> frequency */
+  scores?: Record<string, Record<string, SymptomFrequency>>;
+  /** Full question-level answers for profile / doctor review */
+  answerDetails?: CategoryAnswerDetail[];
 }

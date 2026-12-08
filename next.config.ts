@@ -20,6 +20,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      { source: "/app-preview", destination: "/app-preview/index.html" },
+      {
+        // SPA routes only — never rewrite static assets (_expo, assets, favicon)
+        source:
+          "/app-preview/:path((?!_expo/)(?!assets/)(?!favicon\\.ico$).*)",
+        destination: "/app-preview/index.html",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

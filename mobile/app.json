@@ -1,0 +1,103 @@
+{
+  "expo": {
+    "name": "Health Challenge Test",
+    "slug": "acuactiv",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "acuactiv",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f2744"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.acuactiv.app",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        },
+        "NSContactsUsageDescription": "Import contacts to invite friends or share your wellness journey.",
+        "NSLocationWhenInUseUsageDescription": "Show directions to the clinic.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSSpeechRecognitionUsageDescription": "Allow Health Challenge Test to convert your speech to text in AI Coach.",
+        "NSMicrophoneUsageDescription": "Allow Health Challenge Test to use the microphone for AI Coach voice commands."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0f2744"
+      },
+      "package": "com.acuactiv.app",
+      "permissions": [
+        "READ_CONTACTS",
+        "ACCESS_FINE_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CONTACTS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#0d9488",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Allow Health Challenge Test to access your contacts to invite friends."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Health Challenge Test to show clinic directions."
+        }
+      ],
+      "expo-font",
+      "expo-asset",
+      "expo-apple-authentication",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Health Challenge Test to use the microphone for AI Coach voice commands.",
+          "speechRecognitionPermission": "Allow Health Challenge Test to convert your speech to text in AI Coach."
+        }
+      ],
+      "expo-video"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/dfe8fd6b-2408-4e12-8797-79ca4408ff50",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 5000
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    },
+    "extra": {
+      "apiUrl": "https://detox-mobile-api.vercel.app",
+      "router": {},
+      "eas": {
+        "projectId": "dfe8fd6b-2408-4e12-8797-79ca4408ff50"
+      }
+    },
+    "owner": "aws79"
+  }
+}

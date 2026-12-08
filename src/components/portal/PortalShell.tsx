@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Calendar,
   FileText,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
+  Package,
   Settings,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/portal/patients", label: "Patients", icon: Users },
-  { href: "/portal/sessions", label: "Sessions", icon: Calendar },
+  { href: "/portal/patients", label: "Customers", icon: Users },
+  { href: "/portal/messages", label: "Messages", icon: MessageSquare },
+  { href: "/portal/products", label: "Products", icon: Package },
   { href: "/portal/invoices", label: "Invoices", icon: FileText },
   { href: "/portal/settings", label: "Settings", icon: Settings },
 ];
@@ -41,7 +43,7 @@ export function PortalShell({ doctorName, children }: PortalShellProps) {
           <div className="flex items-center gap-3">
             <LayoutDashboard className="h-6 w-6 text-teal-600" />
             <div>
-              <p className="text-sm font-bold text-[#1e3a5f]">AcuActiv Doctor Portal</p>
+              <p className="text-sm font-bold text-[#1e3a5f]">Health Challenge Test Doctor Portal</p>
               <p className="text-xs text-sky-600">{doctorName}</p>
             </div>
           </div>

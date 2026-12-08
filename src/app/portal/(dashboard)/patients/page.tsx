@@ -39,7 +39,7 @@ export default async function PatientsPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#1e3a5f]">Patient Records</h1>
+        <h1 className="text-2xl font-bold text-[#1e3a5f]">Customer Records</h1>
         <p className="mt-1 text-sm text-sky-700">
           Search by name, email, or phone. Sorted by most recent activity.
         </p>

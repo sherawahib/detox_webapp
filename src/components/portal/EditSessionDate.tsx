@@ -54,7 +54,8 @@ export function EditSessionDate({ session, onUpdate }: EditSessionDateProps) {
     setLoading(false);
 
     if (!res.ok) {
-      setError("Failed to update appointment");
+      const data = (await res.json()) as { error?: string };
+      setError(data.error ?? "Failed to update appointment");
       return;
     }
 

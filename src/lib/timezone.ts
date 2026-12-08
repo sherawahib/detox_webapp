@@ -1,4 +1,4 @@
-/** AcuActiv app timezone — Miami clinic (US Eastern). */
+/** Health Challenge Test app timezone — Miami clinic (US Eastern). */
 export const APP_TIMEZONE = "America/New_York";
 
 const WEEKDAY_MAP: Record<string, number> = {

@@ -19,7 +19,7 @@ export const en: Messages = {
   nav: { home: "Home", assessment: "Assessment" },
   footer: {
     rights: "All rights reserved to",
-    tagline: "AcuActiv Medical Detoxification · Miami, FL ·",
+    tagline: "Health Challenge Test Medical Detoxification · Miami, FL ·",
   },
   home: {
     badge: "Medical Detoxification Program",
@@ -59,7 +59,7 @@ export const en: Messages = {
     badge: "Hydration & cleanse",
     title: "Flow with your body's natural detox",
     description:
-      "Like cleansing water through every cell, the AcuActiv program helps flush toxins, restore balance, and guide you with emoji-based tracking, live charts, and a diet built for your results.",
+      "Like cleansing water through every cell, the Health Challenge Test program helps flush toxins, restore balance, and guide you with emoji-based tracking, live charts, and a diet built for your results.",
     cta: "Begin your challenge",
   },
   challenge: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, useEffect, useRef } from "react";
+import { useCallback, useMemo, useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ClipboardList, User } from "lucide-react";
@@ -45,15 +45,33 @@ export function ChallengeClient() {
   const currentCategory = categories[categoryIndex];
   const currentQuestion = currentCategory?.questions[questionIndex];
 
-  const handleCategoryIntroComplete = useCallback((categoryId: string) => {
-    setSeenCategoryIntros((prev) => {
-      if (prev.has(categoryId)) {
-        return prev;
-      }
-      return new Set(prev).add(categoryId);
-    });
-    setActiveIntroCategoryId(null);
+  const questionSectionRef = useRef<HTMLDivElement>(null);
+  const scrollOnNextRef = useRef(false);
+
+  const scrollToQuestion = useCallback(() => {
+    const el = questionSectionRef.current;
+    if (!el) return;
+    const headerOffset = 88;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
   }, []);
+
+  const handleCategoryIntroComplete = useCallback(
+    (categoryId: string) => {
+      setSeenCategoryIntros((prev) => {
+        if (prev.has(categoryId)) {
+          return prev;
+        }
+        return new Set(prev).add(categoryId);
+      });
+      setActiveIntroCategoryId(null);
+      if (scrollOnNextRef.current) {
+        scrollOnNextRef.current = false;
+        scrollToQuestion();
+      }
+    },
+    [scrollToQuestion],
+  );
 
   useEffect(() => {
     if (step !== "questionnaire" || questionIndex !== 0 || !currentCategory) {
@@ -104,19 +122,19 @@ export function ChallengeClient() {
     ? scores[currentCategory.id]?.[currentQuestion.id]
     : undefined;
 
-  const questionSectionRef = useRef<HTMLDivElement>(null);
-  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const scrollToQuestion = useCallback(() => {
-    requestAnimationFrame(() => {
-      const el = questionSectionRef.current;
-      if (!el) return;
-      const headerOffset = 96;
-      const top =
-        el.getBoundingClientRect().top + window.scrollY - headerOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    });
-  }, []);
+  const setAnswer = useCallback(
+    (value: SymptomFrequency) => {
+      if (!currentCategory || !currentQuestion) return;
+      setScores((prev) => ({
+        ...prev,
+        [currentCategory.id]: {
+          ...prev[currentCategory.id],
+          [currentQuestion.id]: value,
+        },
+      }));
+    },
+    [currentCategory, currentQuestion],
+  );
 
   const goNext = useCallback(() => {
     if (!currentCategory) return;
@@ -130,42 +148,33 @@ export function ChallengeClient() {
     }
   }, [currentCategory, questionIndex, categoryIndex, categories.length]);
 
-  const handleAnswerSelect = useCallback(
-    (value: SymptomFrequency) => {
-      if (!currentCategory || !currentQuestion || showingCategoryIntro) return;
+  const handleNext = useCallback(() => {
+    scrollOnNextRef.current = true;
+    goNext();
+  }, [goNext]);
 
-      setScores((prev) => ({
-        ...prev,
-        [currentCategory.id]: {
-          ...prev[currentCategory.id],
-          [currentQuestion.id]: value,
-        },
-      }));
+  useLayoutEffect(() => {
+    if (step !== "questionnaire" || !scrollOnNextRef.current) return;
+    if (showingCategoryIntro) return;
 
-      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = setTimeout(() => {
-        goNext();
-      }, 200);
-    },
-    [currentCategory, currentQuestion, showingCategoryIntro, goNext],
-  );
+    const needsIntro =
+      questionIndex === 0 &&
+      currentCategory != null &&
+      !seenCategoryIntros.has(currentCategory.id);
 
-  useEffect(() => {
-    if (step !== "questionnaire" || showingCategoryIntro) return;
+    if (needsIntro) return;
+
+    scrollOnNextRef.current = false;
     scrollToQuestion();
   }, [
     step,
     categoryIndex,
     questionIndex,
     showingCategoryIntro,
+    currentCategory,
+    seenCategoryIntros,
     scrollToQuestion,
   ]);
-
-  useEffect(() => {
-    return () => {
-      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    };
-  }, []);
 
   const goPrev = () => {
     if (step === "review") {
@@ -191,11 +200,7 @@ export function ChallengeClient() {
   };
 
   const [submitting, setSubmitting] = useState(false);
-  const submitLockRef = useRef<{
-    id: string;
-    completedAt: string;
-    busy: boolean;
-  }>({ id: "", completedAt: "", busy: false });
+  const submitLockRef = useRef<{ busy: boolean }>({ busy: false });
 
   const handleSubmit = async () => {
     if (!personal || submitting || submitLockRef.current.busy) return;
@@ -203,27 +208,33 @@ export function ChallengeClient() {
     submitLockRef.current.busy = true;
     setSubmitting(true);
 
-    if (!submitLockRef.current.id) {
-      submitLockRef.current.id = crypto.randomUUID();
-      submitLockRef.current.completedAt = nowIsoUtc();
-    }
-
     const answers: ChallengeAnswers = { personal, scores };
     const results = computeResults(answers);
-    results.completedAt = submitLockRef.current.completedAt;
-    results.submissionId = submitLockRef.current.id;
+    results.completedAt = nowIsoUtc();
+    results.submissionId = crypto.randomUUID();
 
     saveAnswers(answers);
     saveResults(results);
 
     try {
-      await fetch("/api/submit", {
+      const res = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(results),
       });
-    } catch {
-      // Results still saved locally
+      const data = (await res.json()) as {
+        emails?: {
+          skipped?: boolean;
+          patient?: { sent?: boolean; error?: string | null };
+          doctor?: { sent?: boolean; error?: string | null };
+        };
+        warning?: string;
+      };
+      if (data.warning || data.emails?.patient?.error || data.emails?.doctor?.error) {
+        console.warn("Submit email warning:", data);
+      }
+    } catch (err) {
+      console.error("Submit failed:", err);
     }
 
     router.push("/results");
@@ -301,7 +312,7 @@ export function ChallengeClient() {
 
           {step === "questionnaire" && currentCategory && currentQuestion && (
             <motion.div
-              key={`cat-${categoryIndex}`}
+              key="questionnaire"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -335,12 +346,11 @@ export function ChallengeClient() {
 
               <div ref={questionSectionRef} className="scroll-mt-24">
                 <QuestionCard
-                  key={currentQuestion.id}
                   questionNumber={questionIndex + 1}
                   totalInCategory={currentCategory.questions.length}
                   text={currentQuestion.text}
                   value={currentValue}
-                  onChange={handleAnswerSelect}
+                  onChange={setAnswer}
                 />
               </div>
 
@@ -351,7 +361,7 @@ export function ChallengeClient() {
                 </Button>
                 <Button
                   className="flex-1"
-                  onClick={goNext}
+                  onClick={handleNext}
                   disabled={!canProceed}
                 >
                   {categoryIndex === categories.length - 1 &&

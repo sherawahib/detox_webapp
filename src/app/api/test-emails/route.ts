@@ -83,7 +83,7 @@ export async function POST(request: Request) {
   }
 
   const sampleSessionDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  const clinicName = env("CLINIC_NAME") ?? "AcuActiv";
+  const clinicName = env("CLINIC_NAME") ?? "Health Challenge Test";
   const patientName = "Test Patient";
 
   const tests: Array<{ name: string; send: () => Promise<void> }> = [
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
       send: async () => {
         await sendEmail({
           to: recipient,
-          subject: "[AcuActiv TEST] Setup verification from Vercel",
+          subject: "[Health Challenge Test TEST] Setup verification from Vercel",
           html: "<p>SMTP test from production Vercel deployment.</p>",
           text: "SMTP test from production Vercel deployment.",
         });

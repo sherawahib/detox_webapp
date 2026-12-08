@@ -1,5 +1,5 @@
 import Link from "next/link";
-import headerLogo from "@/assets/acuactiv-logo.png";
+import headerLogo from "@/assets/health-challenge-logo.png";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -12,7 +12,7 @@ export function Logo({ className, linkToHome = true }: LogoProps) {
     // eslint-disable-next-line @next/next/no-img-element -- static import gets a content-hashed URL on each build
     <img
       src={headerLogo.src}
-      alt="AcuActiv"
+      alt="Health Challenge Test"
       width={headerLogo.width}
       height={headerLogo.height}
       className={cn("h-9 w-auto sm:h-11 md:h-12", className)}

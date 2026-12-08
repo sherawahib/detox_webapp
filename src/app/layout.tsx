@@ -16,12 +16,12 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "AcuActiv Detox Challenge | Medical Detox Assessment",
+  title: "Health Challenge Test | Medical Detox Assessment",
   description:
     "Complete the professional detox symptom questionnaire by Dr. Shlomi Gavish DOM, AP. Assess toxic burden across 8 body systems.",
   keywords: [
     "detox",
-    "AcuActiv",
+    "Health Challenge Test",
     "toxic burden",
     "medical detox",
     "symptom assessment",
